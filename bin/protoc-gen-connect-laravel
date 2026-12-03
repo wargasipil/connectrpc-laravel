@@ -1,0 +1,35 @@
+#!/usr/bin/env php
+<?php
+
+// protoc-gen-connect-laravel: a protoc plugin that writes the service
+// interface, descriptor and typed client of each service for
+// wargasipil/connectrpc-laravel. Run it from buf:
+//
+//   plugins:
+//     - local: [php, vendor/bin/protoc-gen-connect-laravel]
+//       out: app/Gen
+
+declare(strict_types=1);
+
+// Anything PHP prints on stdout would corrupt protoc's response.
+ini_set('display_errors', 'stderr');
+
+$autoloaders = [
+    $GLOBALS['_composer_autoload_path'] ?? null, // set by Composer's vendor/bin proxy
+    __DIR__.'/../../../autoload.php',              // installed: vendor/wargasipil/connectrpc-laravel/bin
+    __DIR__.'/../vendor/autoload.php',             // this package's own checkout
+];
+$loaded = false;
+foreach ($autoloaders as $autoloader) {
+    if (is_string($autoloader) && is_file($autoloader)) {
+        require $autoloader;
+        $loaded = true;
+        break;
+    }
+}
+if (! $loaded) {
+    fwrite(STDERR, "protoc-gen-connect-laravel: cannot find Composer's autoload.php; run composer install\n");
+    exit(1);
+}
+
+exit(\Wargasipil\ConnectRpc\Plugin\Plugin::run(STDIN, STDOUT, STDERR));

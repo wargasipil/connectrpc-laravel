@@ -1,0 +1,101 @@
+{
+    "name": "wargasipil/connectrpc-laravel",
+    "description": "Connect RPC and gRPC-Web for Laravel: serve protobuf services from your routes, call them with typed clients, and generate both with a protoc plugin written in PHP.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "connect",
+        "connectrpc",
+        "connect-rpc",
+        "grpc-web",
+        "grpc",
+        "protobuf",
+        "rpc",
+        "protoc-plugin"
+    ],
+    "homepage": "https://github.com/wargasipil/connectrpc-laravel",
+    "support": {
+        "issues": "https://github.com/wargasipil/connectrpc-laravel/issues",
+        "source": "https://github.com/wargasipil/connectrpc-laravel"
+    },
+    "authors": [
+        {
+            "name": "wargasipil"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "google/protobuf": "^4.30 || ^5.0",
+        "guzzlehttp/guzzle": "^7.8 || ^8.0",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/routing": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0"
+    },
+    "suggest": {
+        "ext-protobuf": "Faster protobuf encoding and decoding. The package works without it.",
+        "ext-zlib": "Needed for gzip compression of requests and responses. Without it, calls are sent and answered uncompressed."
+    },
+    "autoload": {
+        "psr-4": {
+            "Wargasipil\\ConnectRpc\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Wargasipil\\ConnectRpc\\Tests\\": "tests/",
+            "Fixture\\": "tests/Fixtures/gen/Fixture/",
+            "GPBMetadata\\Fixture\\": "tests/Fixtures/gen/GPBMetadata/Fixture/",
+            "Connectrpc\\Conformance\\": "conformance/gen/Connectrpc/Conformance/",
+            "GPBMetadata\\Connectrpc\\Conformance\\": "conformance/gen/GPBMetadata/Connectrpc/Conformance/",
+            "Wargasipil\\ConnectRpc\\Conformance\\": "conformance/src/",
+            "Greet\\": "example/gen/Greet/",
+            "GPBMetadata\\Greet\\": "example/gen/GPBMetadata/Greet/",
+            "Example\\": "example/app/"
+        }
+    },
+    "bin": [
+        "bin/protoc-gen-connect-laravel"
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Wargasipil\\ConnectRpc\\Laravel\\ConnectServiceProvider"
+            ],
+            "aliases": {
+                "Connect": "Wargasipil\\ConnectRpc\\Laravel\\Facades\\Connect"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "generate": "bash scripts/generate.sh",
+        "interop": "cd interop && go test -timeout 10m -count=1 ./...",
+        "conformance": "bash scripts/conformance.sh",
+        "check": [
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Runs the PHPUnit tests.",
+        "analyse": "Runs PHPStan (level 9, as PHP 8.2).",
+        "generate": "Regenerates the PHP and Go code of the test, example and conformance protos (needs buf and protoc).",
+        "interop": "Runs the Go interop tests against connect-go (needs Go).",
+        "conformance": "Runs Connect's conformance suite against the server and the client (needs Go).",
+        "check": "PHPStan and PHPUnit: what to run before a release."
+    },
+    "config": {
+        "sort-packages": true,
+        "process-timeout": 900
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

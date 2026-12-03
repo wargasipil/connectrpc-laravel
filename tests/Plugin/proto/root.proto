@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+// No package and an empty php_namespace: classes in the global namespace.
+option php_namespace = "";
+
+service RootService {
+  rpc Call(RootMessage) returns (RootMessage);
+}
+
+message RootMessage {
+  string value = 1;
+}

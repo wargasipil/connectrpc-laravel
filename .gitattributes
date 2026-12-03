@@ -1,0 +1,23 @@
+* text=auto eol=lf
+*.bin binary
+*.pb binary
+
+# Generated code: collapsed in diffs on GitHub.
+/tests/Fixtures/gen/** linguist-generated
+/tests/Plugin/golden/** linguist-generated
+/interop/gen/** linguist-generated
+/conformance/gen/** linguist-generated
+/example/gen/** linguist-generated
+
+# Not part of the Composer package (kept out of `composer install --prefer-dist`).
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/conformance export-ignore
+/example export-ignore
+/interop export-ignore
+/scripts export-ignore
+/tests export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/CONTRIBUTING.md export-ignore

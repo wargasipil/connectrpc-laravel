@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+// The service the package's own tests serve and call: PHPUnit through
+// Laravel, and the Go interop tests through connect-go.
+package fixture.v1;
+
+option go_package = "github.com/wargasipil/connectrpc-laravel/interop/gen/fixture/v1;fixturev1";
+
+// EchoService answers with what it was sent.
+service EchoService {
+  // Echo answers with the request's text and number, and what the server
+  // saw of the call (protocol, codec, timeout, some headers).
+  rpc Echo(EchoRequest) returns (EchoResponse);
+
+  // Get is free of side effects, so Connect clients may call it with GET.
+  rpc Get(EchoRequest) returns (EchoResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Count streams the numbers 1 to count, then fails if fail_code is set.
+  rpc Count(CountRequest) returns (stream CountResponse);
+
+  // Fail fails with the code and message of the request.
+  rpc Fail(FailRequest) returns (EchoResponse);
+
+  // Collect is client streaming: not supported, it answers unimplemented.
+  rpc Collect(stream EchoRequest) returns (EchoResponse);
+
+  // Chat is bidirectional: not supported either.
+  rpc Chat(stream EchoRequest) returns (stream EchoResponse);
+}
+
+message EchoRequest {
+  string text = 1;
+  int64 number = 2;
+  bytes blob = 3;
+  repeated string tags = 4;
+  // Sleep this long before answering, to test timeouts.
+  int32 delay_ms = 5;
+}
+
+message EchoResponse {
+  string text = 1;
+  int64 number = 2;
+  bytes blob = 3;
+  repeated string tags = 4;
+  string protocol = 5;
+  string codec = 6;
+  int64 timeout_ms = 7;
+  string http_method = 8;
+  // Request headers starting with "x-test-" (binary ones decoded).
+  map<string, string> test_headers = 9;
+  string user = 10;
+}
+
+message CountRequest {
+  int32 count = 1;
+  // When set, the stream ends with this error code after the numbers.
+  string fail_code = 2;
+  string fail_message = 3;
+  int32 delay_ms = 4;
+}
+
+message CountResponse {
+  int32 number = 1;
+  string padding = 2;
+}
+
+message FailRequest {
+  string code = 1;
+  string message = 2;
+  // Attach an ErrorInfo detail.
+  bool with_detail = 3;
+}
+
+// Sent as an error detail.
+message ErrorInfo {
+  string reason = 1;
+  string domain = 2;
+}

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package greet.v1;
+
+// GreetService says hello.
+service GreetService {
+  // Greet answers with a greeting for the given name.
+  rpc Greet(GreetRequest) returns (GreetResponse) {
+    // Lets browsers and caches call it with GET.
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // GreetMany sends one greeting per second, `count` times.
+  rpc GreetMany(GreetManyRequest) returns (stream GreetResponse);
+}
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetResponse {
+  string greeting = 1;
+}
+
+message GreetManyRequest {
+  string name = 1;
+  int32 count = 2;
+}

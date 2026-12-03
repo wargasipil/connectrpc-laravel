@@ -1,0 +1,9 @@
+# Test cases the client is known to fail. The runner requires them to fail,
+# so this list must shrink when they are fixed.
+#
+# The PHP client is synchronous: a call that is waiting for the server
+# cannot be cancelled from outside, so "cancel N ms after sending" cannot
+# be done. Closing a server stream while reading it is supported
+# (server-stream/cancel-after-responses passes).
+Client Cancellation/**/unary/cancel-after-close-send
+Client Cancellation/**/server-stream/cancel-after-close-send

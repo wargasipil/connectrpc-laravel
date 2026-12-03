@@ -1,0 +1,14 @@
+GPBMetadata/Naming/PBList/V1/Reserved.php
+GPBMetadata/Naming/V1/Library.php
+GPBMetadata/Naming/V1/Shared.php
+GPBMetadata/Root.php
+My/Custom/Space/PreRequest.php
+My/Custom/Space/PreRequest/PreReply.php
+My/Meta/Options.php
+Naming/PBList/V1/PBClass.php
+Naming/PBList/V1/PBClass/PBInterface.php
+Naming/V1/Book.php
+Naming/V1/Book/Lookup.php
+Naming/V1/Ping.php
+Naming/V1/Shelf.php
+RootMessage.php

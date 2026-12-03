@@ -1,0 +1,10 @@
+parameters:
+    level: 9
+    phpVersion: 80200
+    paths:
+        - src
+        - bin/protoc-gen-connect-laravel
+        - config
+        - conformance/src
+        - example/app
+    tmpDir: build/phpstan

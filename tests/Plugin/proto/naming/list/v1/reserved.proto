@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+// A reserved word in the package and in the names: Google's PHP generator
+// prefixes them with "PB".
+package naming.list.v1;
+
+service Echo {
+  rpc Print(Class) returns (Class);
+  rpc New(Class.Interface) returns (Class);
+}
+
+message Class {
+  message Interface {
+    string name = 1;
+  }
+  string name = 1;
+}

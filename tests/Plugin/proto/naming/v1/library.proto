@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+// Names in the default style: package to namespace, nested messages,
+// snake_case method names, imports and well-known types.
+package naming.v1;
+
+import "google/protobuf/empty.proto";
+import "naming/v1/shared.proto";
+
+// LibraryService has a comment
+// on two lines, with a */ and an @tag in it.
+service LibraryService {
+  // GetBook reads one book.
+  rpc GetBook(Book.Lookup) returns (Book) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc get_shelf_v2(google.protobuf.Empty) returns (Shelf);
+  rpc ListBooks(Shelf) returns (stream Book);
+  rpc PutBooks(stream Book) returns (google.protobuf.Empty) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc SyncBooks(stream Book) returns (stream Book);
+  rpc Ping(naming.v1.Ping) returns (naming.v1.Ping);
+}
+
+message Book {
+  message Lookup {
+    string id = 1;
+  }
+  string id = 1;
+  optional string title = 2;
+}

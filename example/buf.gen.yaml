@@ -1,0 +1,12 @@
+# Run from the package root: buf generate example/proto --template example/buf.gen.yaml
+# In your app it would be the root buf.gen.yaml, with
+#   local: [php, vendor/bin/protoc-gen-connect-laravel]
+version: v2
+clean: false
+plugins:
+  # Message classes: Google's PHP generator, built into protoc.
+  - protoc_builtin: php
+    out: example/gen
+  # Service interface, descriptor and client: this package's plugin.
+  - local: [php, bin/protoc-gen-connect-laravel]
+    out: example/gen

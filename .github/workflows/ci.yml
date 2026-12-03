@@ -1,0 +1,94 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+        laravel: ['11', '12', '13']
+        include:
+          - laravel: '11'
+            testbench: '9'
+          - laravel: '12'
+            testbench: '10'
+          - laravel: '13'
+            testbench: '11'
+        exclude:
+          # Laravel 13 needs PHP 8.3 or newer.
+          - php: '8.2'
+            laravel: '13'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          # No ext-protobuf: the package must work in pure PHP.
+          extensions: mbstring, zlib, curl
+          coverage: none
+      - name: Install Laravel ${{ matrix.laravel }}
+        run: |
+          composer require --dev --no-update --no-interaction \
+            "laravel/framework:^${{ matrix.laravel }}.0" \
+            "orchestra/testbench:^${{ matrix.testbench }}.0"
+          composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies
+      - run: vendor/bin/phpunit
+
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      # phpstan.neon.dist checks the code as PHP 8.2 (phpVersion: 80200).
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: interop/go.mod
+          cache-dependency-path: interop/go.sum
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: connect-go clients against the PHP server, and the PHP client against a connect-go server
+        working-directory: interop
+        run: go test -timeout 10m -count=1 -v ./...
+
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: conformance/go.mod
+          cache-dependency-path: conformance/go.sum
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Connect conformance suite (server and client)
+        env:
+          PHP_CLI_SERVER_WORKERS: '8'
+          CONFORMANCE_PARALLEL: '8'
+        run: bash scripts/conformance.sh

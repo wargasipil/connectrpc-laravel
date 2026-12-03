@@ -1,0 +1,25 @@
+# What the server under test supports. The runner builds every combination
+# of these features and runs the test cases that apply to them.
+features:
+  versions:
+    - HTTP_VERSION_1
+  protocols:
+    - PROTOCOL_CONNECT
+    - PROTOCOL_GRPC_WEB
+  codecs:
+    - CODEC_PROTO
+    - CODEC_JSON
+  compressions:
+    - COMPRESSION_IDENTITY
+    - COMPRESSION_GZIP
+  stream_types:
+    - STREAM_TYPE_UNARY
+    - STREAM_TYPE_SERVER_STREAM
+  supports_h2c: false
+  supports_tls: false
+  supports_tls_client_certs: false
+  # Plain gRPC needs HTTP/2 trailers, which PHP cannot send.
+  supports_trailers: false
+  supports_half_duplex_bidi_over_http1: false
+  supports_connect_get: true
+  supports_message_receive_limit: true

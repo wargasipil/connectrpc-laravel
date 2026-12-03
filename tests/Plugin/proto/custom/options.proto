@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+// The PHP file options: namespace, metadata namespace and class prefix.
+package custom.opts;
+
+option php_namespace = "My\\Custom\\Space";
+option php_metadata_namespace = "My\\Meta";
+option php_class_prefix = "Pre";
+
+service Thing {
+  rpc Do(Request) returns (Request.Reply);
+}
+
+message Request {
+  message Reply {
+    bool ok = 1;
+  }
+  string what = 1;
+}
