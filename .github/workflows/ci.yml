@@ -39,6 +39,13 @@ jobs:
           coverage: none
       - name: Install Laravel ${{ matrix.laravel }}
         run: |
+          # Every Laravel 11 release has security advisories that will not be
+          # fixed (its security support has ended), and Composer refuses to
+          # install packages with advisories. The package still supports
+          # Laravel 11, so only these jobs turn the block off.
+          if [ "${{ matrix.laravel }}" = "11" ]; then
+            export COMPOSER_POLICY_ADVISORIES_BLOCK=0
+          fi
           composer require --dev --no-update --no-interaction \
             "laravel/framework:^${{ matrix.laravel }}.0" \
             "orchestra/testbench:^${{ matrix.testbench }}.0"

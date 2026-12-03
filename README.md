@@ -618,7 +618,11 @@ See [example/README.md](example/README.md).
 ## Compatibility
 
 - PHP 8.2, 8.3, 8.4 (Laravel 13 needs 8.3).
-- Laravel 11, 12 and 13 (`illuminate/*` components).
+- Laravel 11, 12 and 13 (`illuminate/*` components). Laravel 11's security
+  support has ended and every 11.x release has open advisories, so
+  Composer 2.10+ refuses to install it unless advisory blocking is off
+  (`COMPOSER_POLICY_ADVISORIES_BLOCK=0` or `config.policy.advisories`).
+  This package's CI tests Laravel 11 that way.
 - `google/protobuf` 4.30 or newer (including 5.x), with or without
   `ext-protobuf`.
 - The plugin needs only PHP and Composer's autoloader. It is tested with
