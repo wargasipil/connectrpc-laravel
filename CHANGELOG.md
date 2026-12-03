@@ -6,7 +6,7 @@ All notable changes to this package are listed here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-12-03
 
 First release.
 
